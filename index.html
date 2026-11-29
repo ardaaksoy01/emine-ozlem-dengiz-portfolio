@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Dr. Öğr. Üyesi Emine Özlem Dengiz — Samsun Üniversitesi Mühendislik ve Doğa Bilimleri Fakültesi, Makine Mühendisliği Bölümü Dekan Yardımcısı. Akademik portfolyo, güncel haberler, duyurular, yayınlar, patentler ve TÜBİTAK projeleri."
+  />
+  <meta name="author" content="Dr. Öğr. Üyesi Emine Özlem Dengiz" />
+  <title>Dr. Öğr. Üyesi Emine Özlem Dengiz | Samsun Üniversitesi Akademik Portfolyo</title>
+
+  <!-- Google Fonts: Source Serif 4 + Plus Jakarta Sans + JetBrains Mono (TR uyumlu) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+  />
+
+  <!-- Custom Corporate Stylesheet -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNavLinks" data-bs-offset="110" tabindex="0">
+  <a href="#main-content" class="skip-link">Ana içeriğe atla</a>
+
+  <!-- Corporate Institutional Top Utility Bar -->
+  <div class="corporate-topbar py-2 d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center gap-3">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-building-fill"></i>
+        <span data-i18n="topbar_unit">Samsun Üniversitesi · Mühendislik ve Doğa Bilimleri Fakültesi · Dekan Yardımcılığı</span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="mailto:eozlem.dengiz@samsun.edu.tr">
+          <i class="bi bi-envelope-fill me-1"></i>eozlem.dengiz@samsun.edu.tr
+        </a>
+        <span class="opacity-50">|</span>
+        <a href="https://avesis.samsun.edu.tr/eozlem.dengiz" target="_blank" rel="noopener noreferrer">
+          <i class="bi bi-mortarboard-fill me-1"></i>AVESİS
+        </a>
+        <span class="opacity-50">|</span>
+        <a href="https://orcid.org/0000-0002-2889-008X" target="_blank" rel="noopener noreferrer" class="font-mono">
+          ORCID: 0000-0002-2889-008X
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Bootstrap 5 Navbar -->
+  <nav id="mainNavbar" class="navbar navbar-expand-xl sticky-top academic-navbar" aria-label="Ana gezinme">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#ust">
+        <span class="brand-monogram" aria-hidden="true">EÖD</span>
+        <span class="d-flex flex-column">
+          <span class="brand-text-main">Emine Özlem Dengiz</span>
+          <span class="brand-text-sub">Samsun Üniversitesi · Makine Müh.</span>
+        </span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-xl-3">
+        <button
+          id="langToggleBtn"
+          type="button"
+          class="btn-lang-toggle"
+          title="Dili Değiştir / Switch Language"
+          aria-label="Dil değiştir"
+        >
+          EN
+        </button>
+        <button
+          id="printCvBtn"
+          type="button"
+          class="btn btn-sm btn-outline-corporate d-none d-sm-inline-flex align-items-center gap-1 py-1 px-2"
+          title="Özgeçmişi Yazdır / PDF"
+        >
+          <i class="bi bi-printer"></i>
+          <span class="d-none d-xxl-inline" data-i18n="nav_print_cv">CV Yazdır</span>
+        </button>
+        <button
+          class="navbar-toggler border-0 shadow-none"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+          aria-controls="navbarContent"
+          aria-expanded="false"
+          aria-label="Menüyü aç/kapat"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-xl-2" id="navbarContent">
+        <ul id="mainNavLinks" class="navbar-nav mx-auto my-2 my-xl-0 gap-xl-1">
+          <li class="nav-item">
+            <a class="nav-link" href="#haberler" data-i18n="nav_news">Haberler &amp; Duyurular</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#hakkinda" data-i18n="nav_about">Hakkında</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#ozgecmis" data-i18n="nav_cv">Özgeçmiş</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#yayinlar" data-i18n="nav_publications">Yayınlar</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#projeler" data-i18n="nav_projects">Projeler &amp; Patent</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#dersler" data-i18n="nav_courses">Dersler</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#iletisim" data-i18n="nav_contact">İletişim</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <!-- Executive Corporate Hero Section -->
+    <header id="ust" class="hero-section">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7">
+            <div class="institution-pill">
+              <i class="bi bi-shield-check text-samu-crimson"></i>
+              <span data-i18n="hero_badge">Samsun Üniversitesi · Kurumsal Akademik Portfolyo</span>
+            </div>
+
+            <h1 class="hero-title">
+              <span id="heroPrefix" class="hero-title-prefix">Dr. Öğr. Üyesi</span>
+              Emine Özlem Dengiz
+            </h1>
+
+            <p class="hero-subtitle" data-i18n="hero_role">
+              Makine Mühendisliği Bölümü · Konstrüksiyon ve İmalat ABD · Dekan Yardımcısı
+            </p>
+
+            <p class="hero-summary" data-i18n="hero_summary">
+              Grafen takviyeli magnezyum ve titanyum (Ti6Al4V) kompozitler, şerit döküm, toz metalürjisi ve üniversite-sanayi Ar-Ge iş birlikleri üzerine çalışan akademisyen, patent sahibi araştırmacı ve yönetici.
+            </p>
+
+            <div class="d-flex flex-wrap gap-2 mb-4 no-print">
+              <a href="#haberler" class="btn btn-samu-primary d-inline-flex align-items-center gap-2">
+                <i class="bi bi-megaphone-fill"></i>
+                <span data-i18n="hero_cta_news">Güncel Duyurular</span>
+              </a>
+              <a href="#yayinlar" class="btn btn-samu-teal d-inline-flex align-items-center gap-2">
+                <i class="bi bi-journal-text"></i>
+                <span data-i18n="hero_cta_pubs">Yayınları İncele</span>
+              </a>
+              <a
+                href="https://avesis.samsun.edu.tr/eozlem.dengiz"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-corporate d-inline-flex align-items-center gap-2"
+              >
+                <i class="bi bi-box-arrow-up-right"></i>
+                <span data-i18n="hero_cta_avesis">AVESİS Profili</span>
+              </a>
+            </div>
+
+            <!-- Verified Academic Profiles Strip -->
+            <div class="d-flex flex-wrap gap-2">
+              <a
+                href="https://orcid.org/0000-0002-2889-008X"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-id-chip"
+                title="ORCID Profili"
+              >
+                <i class="bi bi-person-badge-fill text-samu-teal"></i>
+                <span>ORCID</span>
+                <span class="font-mono small opacity-75">0000-0002-2889-008X</span>
+              </a>
+              <a
+                href="https://scholar.google.com.tr/citations?user=M8DNd1sAAAAJ"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-id-chip"
+              >
+                <i class="bi bi-mortarboard-fill text-samu-navy"></i>
+                <span>Google Scholar</span>
+              </a>
+              <a
+                href="https://publons.com/researcher/OSN-5098-2025"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-id-chip"
+              >
+                <i class="bi bi-globe2 text-samu-teal"></i>
+                <span>Web of Science</span>
+              </a>
+              <a
+                href="https://akademik.yok.gov.tr/academician-details?authorGuidId=98AE7340CC412087"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="academic-id-chip"
+              >
+                <i class="bi bi-bank2 text-samu-crimson"></i>
+                <span>YÖKSİS</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-5">
+            <div class="portrait-shell">
+              <div class="floating-badge floating-badge-top">
+                <span class="floating-badge-icon icon-teal">
+                  <i class="bi bi-globe-europe-africa"></i>
+                </span>
+                <div>
+                  <div class="fw-bold small lh-sm" data-i18n="hero_card_cost">COST CA21121 Üyesi</div>
+                  <div class="text-muted font-mono" style="font-size: 0.72rem;">MecaNano · 2025–</div>
+                </div>
+              </div>
+
+              <div class="portrait-card">
+                <div class="portrait-img-wrap">
+                  <img
+                    src="https://avesis.samsun.edu.tr/user/image/100126"
+                    alt="Dr. Öğr. Üyesi Emine Özlem Dengiz"
+                    onerror="this.onerror=null;this.src='assets/avatar-fallback.svg';"
+                  />
+                </div>
+                <div class="portrait-caption">
+                  <div>
+                    <div class="fw-bold small">Samsun Üniversitesi</div>
+                    <div class="text-muted" style="font-size: 0.76rem;" data-i18n="hero_sdg_label">
+                      BM Sürdürülebilir Kalkınma Amaçları
+                    </div>
+                  </div>
+                  <div id="heroSdgBadges" class="d-flex gap-1"></div>
+                </div>
+              </div>
+
+              <div class="floating-badge floating-badge-bottom">
+                <span class="floating-badge-icon icon-crimson">
+                  <i class="bi bi-patch-check-fill"></i>
+                </span>
+                <div>
+                  <div class="fw-bold small lh-sm" data-i18n="hero_card_patent">Tescilli Patent</div>
+                  <div class="text-muted font-mono" style="font-size: 0.72rem;">No: 2025/016192</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Latest News Ticker Bar -->
+    <div class="news-ticker-bar no-print">
+      <div class="container">
+        <div class="d-flex flex-wrap flex-md-nowrap align-items-center justify-content-between gap-2">
+          <div class="d-flex align-items-center gap-2 overflow-hidden">
+            <span class="ticker-badge">
+              <span class="live-pulse-dot"></span>
+              <span data-i18n="ticker_label">GÜNCEL</span>
+            </span>
+            <a
+              id="tickerHeadline"
+              href="#haberler"
+              class="text-decoration-none fw-semibold small text-truncate"
+              style="color: var(--text-primary);"
+            >
+              Haberler ve güncel duyurular yükleniyor...
+            </a>
+          </div>
+          <a href="#haberler" class="small fw-bold text-samu-teal text-decoration-none flex-shrink-0">
+            <span data-i18n="ticker_all">Tüm Duyurular</span> <i class="bi bi-arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Executive KPI Strip -->
+    <section class="py-4 bg-transparent">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="kpi-value" data-counter="12">12</div>
+                <span class="kpi-icon icon-navy"><i class="bi bi-file-earmark-text"></i></span>
+              </div>
+              <div class="kpi-label" data-i18n="stat_pubs">Akademik Yayın</div>
+              <div class="kpi-sub" data-i18n="stat_pubs_sub">WoS, Scopus &amp; TR Dizin</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card accent-teal">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="kpi-value" data-counter="20">20</div>
+                <span class="kpi-icon icon-teal"><i class="bi bi-kanban"></i></span>
+              </div>
+              <div class="kpi-label" data-i18n="stat_projects">Desteklenen Proje</div>
+              <div class="kpi-sub" data-i18n="stat_projects_sub">TÜBİTAK, BAP, GSB &amp; CB</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card accent-crimson">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="kpi-value" data-counter="2">2</div>
+                <span class="kpi-icon icon-crimson"><i class="bi bi-lightbulb"></i></span>
+              </div>
+              <div class="kpi-label" data-i18n="stat_patents">Fikri Mülkiyet</div>
+              <div class="kpi-sub" data-i18n="stat_patents_sub">1 Tescilli · 1 Başvuru</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-start">
+                <div class="kpi-value" data-counter="24">24</div>
+                <span class="kpi-icon icon-navy"><i class="bi bi-book"></i></span>
+              </div>
+              <div class="kpi-label" data-i18n="stat_courses">Yürütülen Ders</div>
+              <div class="kpi-sub" data-i18n="stat_courses_sub">Mühendislik &amp; Mesleki</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 1: HABERLER & GÜNCEL DUYURULAR (Live Auto-Updating Feed)
+         ================================================================ -->
+    <section id="haberler" class="section-block section-alt">
+      <div class="container">
+        <div class="row align-items-end justify-content-between g-3 mb-4 reveal">
+          <div class="col-lg-7">
+            <span class="section-eyebrow" data-i18n="sec_news_eyebrow">CANLI AKADEMİK AKIŞ</span>
+            <h2 class="section-title mb-2" data-i18n="sec_news_title">Haberler ve Güncel Duyurular</h2>
+            <p class="section-lead mb-0" data-i18n="sec_news_lead">
+              Yeni duyurular, akademik başarılar, proje destekleri ve etkinlikler kronolojik olarak otomatik yenilenir ve en üstte görünür.
+            </p>
+          </div>
+          <div class="col-lg-5 text-lg-end no-print">
+            <div class="d-flex flex-wrap justify-content-lg-end gap-2">
+              <button
+                type="button"
+                class="btn btn-samu-primary btn-sm d-inline-flex align-items-center gap-2 py-2 px-3"
+                data-bs-toggle="modal"
+                data-bs-target="#addNewsModal"
+              >
+                <i class="bi bi-plus-circle-fill"></i>
+                <span data-i18n="news_btn_add">Yeni Haber / Duyuru Ekle</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Feed Control Toolbar -->
+        <div class="news-toolbar mb-4 reveal no-print">
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+            <div id="newsFilterBar" class="d-flex flex-wrap gap-2">
+              <button type="button" class="filter-btn active" data-news-cat="all" data-i18n="news_filter_all">Tümü</button>
+              <button type="button" class="filter-btn" data-news-cat="duyuru" data-i18n="news_filter_duyuru">Duyuru</button>
+              <button type="button" class="filter-btn" data-news-cat="basari" data-i18n="news_filter_basari">Başarı &amp; Patent</button>
+              <button type="button" class="filter-btn" data-news-cat="proje" data-i18n="news_filter_proje">Proje</button>
+              <button type="button" class="filter-btn" data-news-cat="etkinlik" data-i18n="news_filter_etkinlik">Etkinlik &amp; Bildiri</button>
+            </div>
+
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <button
+                id="refreshNewsBtn"
+                type="button"
+                class="btn btn-sm btn-outline-corporate py-1 px-2 d-inline-flex align-items-center gap-1"
+              >
+                <i id="refreshNewsIcon" class="bi bi-arrow-clockwise"></i>
+                <span data-i18n="news_btn_refresh">Şimdi Yenile</span>
+              </button>
+            </div>
+          </div>
+          <div class="small text-muted mt-2 pt-2 border-top d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <span>
+              <i class="bi bi-broadcast-pin text-samu-teal me-1"></i>
+              <span data-i18n="news_how_it_works">Canlı Akademik Akış: Yeni haber ve duyurular otomatik olarak kontrol edilip güncellenir.</span>
+            </span>
+            <a
+              href="https://avesis.samsun.edu.tr/eozlem.dengiz"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-decoration-none fw-semibold small"
+            >
+              Samsun Üni. AVESİS Duyurular <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- News Cards Grid -->
+        <div id="newsGrid" class="row g-4 reveal"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Corporate Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row g-4 align-items-center pb-4 border-bottom border-white border-opacity-10">
+        <div class="col-lg-6">
+          <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="brand-monogram" aria-hidden="true">EÖD</span>
+            <div>
+              <div class="font-serif fw-bold text-white">Dr. Öğr. Üyesi Emine Özlem Dengiz</div>
+              <div class="small opacity-75">Samsun Üniversitesi · Makine Mühendisliği Bölümü</div>
+            </div>
+          </div>
+          <p class="small opacity-75 mb-0" data-i18n="footer_source">
+            Akademik veriler Samsun Üniversitesi AVESİS profilinden derlenmiştir · Samsun Üniversitesi Kurumsal Renk Paleti (#044074 · #1C7373 · #BB001B).
+          </p>
+        </div>
+        <div class="col-lg-6 text-lg-end">
+          <div class="d-flex flex-wrap justify-content-lg-end gap-3 small fw-semibold mb-2">
+            <a href="#haberler" data-i18n="nav_news">Haberler &amp; Duyurular</a>
+            <a href="#hakkinda" data-i18n="nav_about">Hakkında</a>
+            <a href="#ozgecmis" data-i18n="nav_cv">Özgeçmiş</a>
+            <a href="#yayinlar" data-i18n="nav_publications">Yayınlar</a>
+            <a href="#projeler" data-i18n="nav_projects">Projeler &amp; Patent</a>
+            <a href="#iletisim" data-i18n="nav_contact">İletişim</a>
+          </div>
+          <div class="small opacity-75 d-inline-flex align-items-center gap-2">
+            <span>SAMÜ Kurumsal Renkler:</span>
+            <span class="color-swatch" style="background:#044074;" title="#044074"></span>
+            <span class="color-swatch" style="background:#1C7373;" title="#1C7373"></span>
+            <span class="color-swatch" style="background:#BB001B;" title="#BB001B"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 small opacity-75">
+        <span>© <span id="currentYear">2026</span> Dr. Öğr. Üyesi Emine Özlem Dengiz · <span data-i18n="footer_rights">Tüm hakları saklıdır.</span></span>
+        <span>HTML5 · CSS3 · JavaScript · Bootstrap 5</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Modular Application Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
