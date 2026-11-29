@@ -406,6 +406,409 @@
         <div id="newsGrid" class="row g-4 reveal"></div>
       </div>
     </section>
+
+    <!-- ================================================================
+         SECTION 2: HAKKINDA & ARAŞTIRMA ODAKLARI
+         ================================================================ -->
+    <section id="hakkinda" class="section-block">
+      <div class="container">
+        <div class="row align-items-end justify-content-between mb-4 reveal">
+          <div class="col-lg-8">
+            <span class="section-eyebrow" data-i18n="sec_about_eyebrow">KURUMSAL PROFİL &amp; UZMANLIK</span>
+            <h2 class="section-title" data-i18n="sec_about_title">Hakkında ve Araştırma Odakları</h2>
+            <p class="section-lead mb-0" data-i18n="sec_about_lead">
+              Fizik, Makine Mühendisliği ve Endüstri Mühendisliği disiplinlerini birleştiren kurumsal birikimiyle; havacılık, otomotiv, biyomedikal ve imalat sanayine yönelik yüksek katma değerli kompozit malzemeler, patentli üretim sistemleri ve TÜBİTAK destekli Ar-Ge projeleri geliştirmektedir.
+            </p>
+          </div>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-8">
+            <div id="researchGroupsGrid" class="row g-4 reveal"></div>
+          </div>
+
+          <!-- Academic Impact Snapshot Card -->
+          <div class="col-lg-4 reveal">
+            <div class="academic-card d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <h3 class="h5 fw-bold mb-0" data-i18n="about_metrics_title">Akademik &amp; Kurumsal Etki Özeti</h3>
+                  <i class="bi bi-bar-chart-line-fill text-samu-teal fs-5"></i>
+                </div>
+
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between small fw-semibold mb-1">
+                    <span data-i18n="about_first_author">İlk Yazar Oranı</span>
+                    <span class="font-mono text-samu-navy">50%</span>
+                  </div>
+                  <div class="metric-bar-track">
+                    <div class="metric-bar-fill" style="width: 50%"></div>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between small fw-semibold mb-1">
+                    <span data-i18n="about_corr_author">Sorumlu Yazar Oranı</span>
+                    <span class="font-mono text-samu-teal">25%</span>
+                  </div>
+                  <div class="metric-bar-track">
+                    <div class="metric-bar-fill" style="width: 25%"></div>
+                  </div>
+                </div>
+
+                <div class="list-group list-group-flush small mb-3">
+                  <div class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                    <span class="text-secondary-custom" data-i18n="about_scholar_cite">Google Scholar Atıf / h-indeks</span>
+                    <span class="fw-bold font-mono">6 / h:2</span>
+                  </div>
+                  <div class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                    <span class="text-secondary-custom" data-i18n="about_scopus_cite">Scopus Atıf / h-indeks</span>
+                    <span class="fw-bold font-mono">5 / h:1</span>
+                  </div>
+                  <div class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                    <span class="text-secondary-custom">WoS / Scopus Yayın</span>
+                    <span class="fw-bold font-mono">2 / 2</span>
+                  </div>
+                  <div class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                    <span class="text-secondary-custom" data-i18n="about_languages">Yabancı Dil</span>
+                    <span class="fw-bold">İngilizce</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="pt-3 border-top">
+                <div class="small fw-semibold text-secondary-custom mb-2" data-i18n="hero_sdg_label">
+                  BM Sürdürülebilir Kalkınma Amaçları
+                </div>
+                <div id="aboutSdgList" class="d-flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 3: ÖZGEÇMİŞ (EĞİTİM, TEZLER & İDARİ/AKADEMİK GÖREVLER)
+         ================================================================ -->
+    <section id="ozgecmis" class="section-block section-alt">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4 reveal">
+          <div>
+            <span class="section-eyebrow" data-i18n="sec_cv_eyebrow">AKADEMİK &amp; YÖNETSEL GEÇMİŞ</span>
+            <h2 class="section-title mb-0" data-i18n="sec_cv_title">Eğitim, Görevler ve Kurumsal Deneyim</h2>
+          </div>
+
+          <ul class="nav nav-pills cv-nav-pills gap-2 no-print" id="cvTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link active"
+                id="education-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#education-pane"
+                type="button"
+                role="tab"
+                aria-controls="education-pane"
+                aria-selected="true"
+              >
+                <i class="bi bi-mortarboard me-1"></i>
+                <span data-i18n="tab_education">Eğitim &amp; Tezler</span>
+              </button>
+            </li>
+            <li class="nav-item" role="presentation">
+              <button
+                class="nav-link"
+                id="duties-tab"
+                data-bs-toggle="pill"
+                data-bs-target="#duties-pane"
+                type="button"
+                role="tab"
+                aria-controls="duties-pane"
+                aria-selected="false"
+              >
+                <i class="bi bi-briefcase me-1"></i>
+                <span data-i18n="tab_duties">İdari, Akademik &amp; Sektör Deneyimi</span>
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <div class="tab-content reveal" id="cvTabContent">
+          <div class="tab-pane fade show active" id="education-pane" role="tabpanel" aria-labelledby="education-tab">
+            <div id="educationTimeline" class="timeline"></div>
+          </div>
+
+          <div class="tab-pane fade" id="duties-pane" role="tabpanel" aria-labelledby="duties-tab">
+            <div class="row g-4">
+              <div class="col-lg-5">
+                <h3 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                  <i class="bi bi-award text-samu-crimson"></i>
+                  <span data-i18n="admin_heading">Yönetimsel Görevler</span>
+                </h3>
+                <div id="adminDutiesList" class="d-flex flex-column gap-3"></div>
+              </div>
+              <div class="col-lg-7">
+                <h3 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                  <i class="bi bi-building text-samu-navy"></i>
+                  <span data-i18n="academic_heading">Akademik Görevler &amp; Teknoloji Transfer Deneyimi</span>
+                </h3>
+                <div id="academicExperienceTimeline" class="timeline"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 4: YAYINLAR & BİLDİRİLER
+         ================================================================ -->
+    <section id="yayinlar" class="section-block">
+      <div class="container">
+        <div class="mb-4 reveal">
+          <span class="section-eyebrow" data-i18n="sec_pubs_eyebrow">BİLİMSEL ÇIKTILAR</span>
+          <h2 class="section-title" data-i18n="sec_pubs_title">Yayınlar ve Bildiriler</h2>
+          <p class="section-lead mb-0" data-i18n="sec_pubs_note">
+            AVESİS profilindeki kamuya açık makale ve bildiriler listelenmektedir (AVESİS özet metrik: 12 yayın).
+          </p>
+        </div>
+
+        <div class="row g-3 align-items-center mb-4 reveal no-print">
+          <div class="col-lg-8">
+            <div id="pubFilterBar" class="d-flex flex-wrap gap-2">
+              <button type="button" class="filter-btn active" data-filter="all">
+                <span data-i18n="filter_all">Tümü</span> <span class="badge bg-secondary-subtle text-body ms-1">10</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="article">
+                <span data-i18n="filter_articles">Makaleler</span> <span class="badge bg-secondary-subtle text-body ms-1">3</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="conference">
+                <span data-i18n="filter_conferences">Bildiriler</span> <span class="badge bg-secondary-subtle text-body ms-1">7</span>
+              </button>
+              <button type="button" class="filter-btn" data-filter="scie" data-i18n="filter_scie">SCI-E / Scopus</button>
+              <button type="button" class="filter-btn" data-filter="trdizin" data-i18n="filter_trdizin">TR Dizin</button>
+            </div>
+          </div>
+          <div class="col-lg-4">
+            <div class="input-group">
+              <span class="input-group-text bg-body border-end-0">
+                <i class="bi bi-search text-muted"></i>
+              </span>
+              <input
+                id="pubSearchInput"
+                type="search"
+                class="form-control border-start-0 shadow-none"
+                placeholder="Başlık, dergi, yıl veya yazar ara..."
+                aria-label="Yayınlarda ara"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="publicationsList" class="d-flex flex-column gap-3 reveal"></div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 5: PATENTLER & DESTEKLENEN PROJELER
+         ================================================================ -->
+    <section id="projeler" class="section-block section-alt">
+      <div class="container">
+        <div class="mb-4 reveal">
+          <span class="section-eyebrow" data-i18n="sec_proj_eyebrow">AR-GE, SANAYİ &amp; İNOVASYON</span>
+          <h2 class="section-title mb-0" data-i18n="sec_proj_title">Patentler ve Desteklenen Projeler</h2>
+        </div>
+
+        <!-- Patents Showcase -->
+        <div class="mb-5 reveal">
+          <h3 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+            <i class="bi bi-patch-check-fill text-samu-crimson"></i>
+            <span data-i18n="patents_heading">Patent ve Fikri Mülkiyet</span>
+          </h3>
+          <div id="patentsGrid" class="row g-4"></div>
+        </div>
+
+        <!-- Funded Projects -->
+        <div class="reveal">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <h3 class="h5 fw-bold mb-0 d-flex align-items-center gap-2">
+              <i class="bi bi-diagram-3-fill text-samu-teal"></i>
+              <span data-i18n="projects_heading">Desteklenen Araştırma ve İş Birliği Projeleri</span>
+            </h3>
+            <div id="projectFilterBar" class="d-flex flex-wrap gap-2 no-print">
+              <button type="button" class="filter-btn active" data-proj-filter="all" data-i18n="proj_filter_all">Tümü (20)</button>
+              <button type="button" class="filter-btn" data-proj-filter="research" data-i18n="proj_filter_research">TÜBİTAK 1002 &amp; BAP</button>
+              <button type="button" class="filter-btn" data-proj-filter="2209" data-i18n="proj_filter_2209">TÜBİTAK 2209-A/B</button>
+              <button type="button" class="filter-btn" data-proj-filter="edu" data-i18n="proj_filter_edu">TÜBİTAK 4004 &amp; 2237</button>
+              <button type="button" class="filter-btn" data-proj-filter="other" data-i18n="proj_filter_other">Diğer Kurumlar</button>
+            </div>
+          </div>
+
+          <div id="projectsGrid" class="row g-3"></div>
+
+          <div class="text-center mt-4 no-print">
+            <button id="toggleAllProjectsBtn" type="button" class="btn btn-outline-corporate">
+              <span data-i18n="btn_show_all_projects">Tüm Projeleri Göster</span>
+              <i class="bi bi-chevron-down ms-1"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 6: VERİLEN DERSLER & BİLİMSEL FAALİYETLER
+         ================================================================ -->
+    <section id="dersler" class="section-block">
+      <div class="container">
+        <div class="mb-4 reveal">
+          <span class="section-eyebrow" data-i18n="sec_courses_eyebrow">EĞİTİM &amp; BİLİMSEL FAALİYETLER</span>
+          <h2 class="section-title" data-i18n="sec_courses_title">Verilen Dersler ve Tanınırlık</h2>
+          <p class="section-lead mb-0" data-i18n="courses_subtitle">
+            Yürütülen 24 ders mühendislik ve uygulama alanlarına göre gruplandırılmıştır.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-lg-7 reveal">
+            <div class="accordion academic-accordion" id="coursesAccordion"></div>
+          </div>
+
+          <div class="col-lg-5 reveal">
+            <div class="academic-card">
+              <h3 class="h5 fw-bold mb-3 d-flex align-items-center gap-2">
+                <i class="bi bi-trophy-fill text-samu-crimson"></i>
+                <span data-i18n="recognition_heading">Burslar, Uluslararası Üyelikler ve Jüri Görevleri</span>
+              </h3>
+              <div id="recognitionList" class="d-flex flex-column gap-3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 7: KURUMSAL İLETİŞİM
+         ================================================================ -->
+    <section id="iletisim" class="section-block section-alt">
+      <div class="container">
+        <div class="mb-4 reveal">
+          <span class="section-eyebrow" data-i18n="sec_contact_eyebrow">KURUMSAL İLETİŞİM</span>
+          <h2 class="section-title" data-i18n="sec_contact_title">İletişime Geçin</h2>
+          <p class="section-lead mb-0" data-i18n="contact_intro">
+            Üniversite-sanayi iş birlikleri, TÜBİTAK Ar-Ge projeleri, akademik danışmanlık veya derslerle ilgili talepleriniz için kurumsal e-posta ya da iletişim formu aracılığıyla ulaşabilirsiniz.
+          </p>
+        </div>
+
+        <div class="row g-4 align-items-stretch reveal">
+          <div class="col-lg-5">
+            <div class="contact-info-card d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h4 font-serif fw-bold text-white mb-1">Dr. Öğr. Üyesi Emine Özlem Dengiz</h3>
+                <p class="text-muted-light small mb-4">
+                  Samsun Üniversitesi · Mühendislik ve Doğa Bilimleri Fakültesi · Dekan Yardımcısı
+                </p>
+
+                <div class="mb-4">
+                  <div class="small text-uppercase fw-bold opacity-75 mb-1" data-i18n="contact_email_label">
+                    Kurumsal E-posta
+                  </div>
+                  <div class="d-flex align-items-center justify-content-between gap-2 bg-white bg-opacity-10 rounded-3 p-2 px-3">
+                    <a
+                      href="mailto:eozlem.dengiz@samsun.edu.tr"
+                      class="text-white text-decoration-none font-mono small text-break"
+                    >
+                      eozlem.dengiz@samsun.edu.tr
+                    </a>
+                    <button
+                      id="copyEmailBtn"
+                      type="button"
+                      class="btn btn-sm btn-light py-1 px-2 flex-shrink-0"
+                    >
+                      <i class="bi bi-clipboard"></i>
+                      <span class="ms-1 small fw-semibold" data-i18n="contact_copy_email">Kopyala</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mb-4">
+                  <div class="small text-uppercase fw-bold opacity-75 mb-1" data-i18n="contact_address_label">
+                    Kurum &amp; Fakülte
+                  </div>
+                  <p class="small text-muted-light mb-0" data-i18n="contact_address_value">
+                    Samsun Üniversitesi, Mühendislik ve Doğa Bilimleri Fakültesi, Makine Mühendisliği Bölümü, Samsun / Türkiye
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-3 border-top border-white border-opacity-25">
+                <div class="small text-uppercase fw-bold opacity-75 mb-2" data-i18n="contact_profiles_label">
+                  Doğrulanmış Akademik Profiller
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                  <a href="https://avesis.samsun.edu.tr/eozlem.dengiz" target="_blank" rel="noopener noreferrer" class="contact-link-pill">
+                    <i class="bi bi-globe"></i> AVESİS
+                  </a>
+                  <a href="https://orcid.org/0000-0002-2889-008X" target="_blank" rel="noopener noreferrer" class="contact-link-pill">
+                    <i class="bi bi-person-badge"></i> ORCID
+                  </a>
+                  <a href="https://scholar.google.com.tr/citations?user=M8DNd1sAAAAJ" target="_blank" rel="noopener noreferrer" class="contact-link-pill">
+                    <i class="bi bi-mortarboard"></i> Scholar
+                  </a>
+                  <a href="https://publons.com/researcher/OSN-5098-2025" target="_blank" rel="noopener noreferrer" class="contact-link-pill">
+                    <i class="bi bi-journal-bookmark"></i> WoS
+                  </a>
+                  <a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=98AE7340CC412087" target="_blank" rel="noopener noreferrer" class="contact-link-pill">
+                    <i class="bi bi-bank"></i> YÖKSİS
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="contactFormCard" class="col-lg-7">
+            <div class="academic-card p-4">
+              <h3 class="h5 fw-bold mb-3" data-i18n="form_title">Kurumsal İletişim Formu</h3>
+              <form id="contactForm" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="senderName" class="form-label small fw-semibold" data-i18n="form_name">Adınız Soyadınız</label>
+                    <input type="text" class="form-control" id="senderName" required />
+                    <div class="invalid-feedback" data-i18n="form_feedback_invalid">Lütfen bu alanı eksiksiz doldurunuz.</div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="senderEmail" class="form-label small fw-semibold" data-i18n="form_email">E-posta Adresiniz</label>
+                    <input type="email" class="form-control" id="senderEmail" required />
+                    <div class="invalid-feedback" data-i18n="form_feedback_invalid">Lütfen bu alanı eksiksiz doldurunuz.</div>
+                  </div>
+                  <div class="col-12">
+                    <label for="senderSubject" class="form-label small fw-semibold" data-i18n="form_subject">Konu</label>
+                    <select class="form-select" id="senderSubject" required>
+                      <option value="Üniversite-Sanayi İş Birliği / Ar-Ge" data-i18n="form_subj_1">Üniversite–Sanayi İş Birliği / Ar-Ge</option>
+                      <option value="TÜBİTAK / Öğrenci Proje Danışmanlığı" data-i18n="form_subj_2">TÜBİTAK / Öğrenci Proje Danışmanlığı</option>
+                      <option value="Akademik Yayın / Sempozyum Daveti" data-i18n="form_subj_3">Akademik Yayın / Sempozyum Daveti</option>
+                      <option value="Dersler / Öğrenci İletişimi" data-i18n="form_subj_4">Dersler / Öğrenci İletişimi</option>
+                      <option value="Diğer" data-i18n="form_subj_5">Diğer</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label for="senderMessage" class="form-label small fw-semibold" data-i18n="form_message">Mesajınız</label>
+                    <textarea class="form-control" id="senderMessage" rows="4" required></textarea>
+                    <div class="invalid-feedback" data-i18n="form_feedback_invalid">Lütfen bu alanı eksiksiz doldurunuz.</div>
+                  </div>
+                  <div class="col-12">
+                    <button type="submit" class="btn btn-samu-primary d-inline-flex align-items-center gap-2">
+                      <i class="bi bi-send-fill"></i>
+                      <span data-i18n="form_submit">E-posta Taslağı Oluştur ve Gönder</span>
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Corporate Footer -->
@@ -448,6 +851,111 @@
       </div>
     </div>
   </footer>
+
+  <!-- Back to Top Button -->
+  <button id="backToTopBtn" type="button" class="back-to-top no-print" aria-label="Yukarı çık">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- Modal 1: Add New News / Announcement Dynamically -->
+  <div class="modal fade" id="addNewsModal" tabindex="-1" aria-labelledby="addNewsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-bottom">
+          <div>
+            <h5 class="modal-title font-serif fw-bold mb-0" id="addNewsModalLabel" data-i18n="news_modal_title">
+              Yeni Haber / Duyuru Yayınla
+            </h5>
+            <small class="text-muted" data-i18n="news_modal_desc">
+              Yeni duyuru veya haber eklediğinizde anında akışın en üstünde ve güncel şeridinde yayınlanır.
+            </small>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <form id="addNewsForm" class="needs-validation" novalidate>
+          <div class="modal-body">
+            <div class="row g-3">
+              <div class="col-12">
+                <label for="newsTitleInput" class="form-label small fw-semibold" data-i18n="news_field_title">Haber / Duyuru Başlığı</label>
+                <input type="text" class="form-control" id="newsTitleInput" required maxlength="160" />
+                <div class="invalid-feedback" data-i18n="form_feedback_invalid">Lütfen bu alanı eksiksiz doldurunuz.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="newsCategoryInput" class="form-label small fw-semibold" data-i18n="news_field_cat">Kategori</label>
+                <select class="form-select" id="newsCategoryInput" required>
+                  <option value="duyuru" data-i18n="news_cat_duyuru">Duyuru</option>
+                  <option value="basari" data-i18n="news_cat_basari">Başarı &amp; Patent</option>
+                  <option value="proje" data-i18n="news_cat_proje">Proje</option>
+                  <option value="etkinlik" data-i18n="news_cat_etkinlik">Etkinlik &amp; Bildiri</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="newsDateInput" class="form-label small fw-semibold" data-i18n="news_field_date">Tarih</label>
+                <input type="date" class="form-control" id="newsDateInput" required />
+              </div>
+              <div class="col-12">
+                <label for="newsSummaryInput" class="form-label small fw-semibold" data-i18n="news_field_summary">Özet / İçerik</label>
+                <textarea class="form-control" id="newsSummaryInput" rows="3" required maxlength="500"></textarea>
+                <div class="invalid-feedback" data-i18n="form_feedback_invalid">Lütfen bu alanı eksiksiz doldurunuz.</div>
+              </div>
+              <div class="col-12">
+                <label for="newsLinkInput" class="form-label small fw-semibold" data-i18n="news_field_link">İlgili Bağlantı (İsteğe bağlı)</label>
+                <input type="url" class="form-control" id="newsLinkInput" placeholder="https://avesis.samsun.edu.tr/eozlem.dengiz" />
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="newsPinnedInput" checked />
+                  <label class="form-check-label small fw-semibold" for="newsPinnedInput" data-i18n="news_field_pin">
+                    En üstte sabitlenmiş (öne çıkan) olarak göster
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-corporate btn-sm" data-bs-dismiss="modal">İptal</button>
+            <button type="submit" class="btn btn-samu-primary btn-sm d-inline-flex align-items-center gap-2">
+              <i class="bi bi-check2-circle"></i>
+              <span data-i18n="news_field_submit">Hemen Yayınla</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Contact Form Ready Confirmation -->
+  <div class="modal fade" id="contactSuccessModal" tabindex="-1" aria-labelledby="contactSuccessLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title font-serif fw-bold" id="contactSuccessLabel" data-i18n="form_success_title">
+            Mesajınız Hazırlandı!
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Kapat"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-secondary-custom" data-i18n="form_success_body">
+            İletişim formu doğrulandı. E-posta istemcinizi önceden doldurulmuş kurumsal mesaj ile açmak için aşağıdaki butona tıklayabilirsiniz.
+          </p>
+          <div id="contactMailPreview" class="p-3 rounded-3 bg-body-tertiary small font-mono mb-3"></div>
+          <a id="contactMailtoLink" href="#" class="btn btn-samu-primary w-100">
+            <i class="bi bi-envelope-check-fill me-2"></i>eozlem.dengiz@samsun.edu.tr Adresine Gönder
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3" style="z-index: 1090;">
+    <div id="liveToast" class="toast align-items-center text-bg-dark border-0 shadow-lg" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div id="toastMessage" class="toast-body small fw-semibold">İşlem tamamlandı.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Kapat"></button>
+      </div>
+    </div>
+  </div>
 
   <!-- Bootstrap 5.3.3 JS Bundle -->
   <script
