@@ -1,0 +1,84 @@
+{
+  "lastUpdated": "2026-11-27T09:00:00+03:00",
+  "source": "Samsun Üniversitesi AVESİS & Kurumsal Duyuru Akışı",
+  "items": [
+    {
+      "id": "news-2026-dekan-yard",
+      "date": "2026-09-15",
+      "category": "duyuru",
+      "pinned": true,
+      "titleTr": "Mühendislik ve Doğa Bilimleri Fakültesi Dekan Yardımcılığı Görevi",
+      "titleEn": "Appointment as Vice Dean of Faculty of Engineering and Natural Sciences",
+      "summaryTr": "Dr. Öğr. Üyesi Emine Özlem Dengiz, Samsun Üniversitesi Mühendislik ve Doğa Bilimleri Fakültesi Dekan Yardımcısı olarak idari görevini yürütmektedir. Akademik iş birlikleri, öğrenci proje danışmanlığı ve kalite süreçleri için kurumsal e-posta üzerinden iletişime geçilebilir.",
+      "summaryEn": "Asst. Prof. Dr. Emine Özlem Dengiz serves as Vice Dean of the Faculty of Engineering and Natural Sciences at Samsun University. Reach out via institutional email for academic collaborations and student project advising.",
+      "link": "https://avesis.samsun.edu.tr/eozlem.dengiz",
+      "linkLabelTr": "AVESİS Profilini İncele",
+      "linkLabelEn": "View AVESİS Profile"
+    },
+    {
+      "id": "news-2026-patent",
+      "date": "2026-06-20",
+      "category": "basari",
+      "pinned": true,
+      "titleTr": "TÜRKPATENT Tescili: Modüler Toz Kalıplama Sistemi Patenti Tescillendi",
+      "titleEn": "TURKPATENT Grant: Modular Powder Molding System Patent Registered",
+      "summaryTr": "“Presleme Sırasında Esneyerek Kendini Koruyan Modüler Toz Kalıplama Sistemi” başlıklı buluş, 2025/016192 tescil numarası ile Türk Patent ve Marka Kurumu tarafından tescil edildi.",
+      "summaryEn": "The invention titled 'Modular Powder Molding System That Protects Itself by Flexing During Pressing' has been officially granted under registration no. 2025/016192 by TURKPATENT.",
+      "link": "#projeler",
+      "linkLabelTr": "Patent Detaylarını Gör",
+      "linkLabelEn": "View Patent Details"
+    },
+    {
+      "id": "news-2026-tubitak-2209",
+      "date": "2026-05-28",
+      "category": "proje",
+      "pinned": false,
+      "titleTr": "2026–2027 Dönemi 4 Yeni TÜBİTAK 2209-A ve 2209-B Proje Desteği",
+      "titleEn": "4 New TÜBİTAK 2209-A & 2209-B Projects Supported for 2026–2027",
+      "summaryTr": "Tramvay boji presi tasarımı, geri dönüştürülmüş titanyumun İHA iniş takımlarında kullanımı, grafen takviyeli Ti64 kompozitlerin sonlu elemanlar analizi ve drone tabanlı modüler aparat projeleri TÜBİTAK desteği almaya hak kazandı.",
+      "summaryEn": "Four student and industry-oriented R&D projects covering tram bogie press design, recycled titanium UAV landing gear, FEM modeling of graphene-reinforced Ti64, and modular drone attachments received TÜBİTAK 2209-A/B funding.",
+      "link": "#projeler",
+      "linkLabelTr": "Projeleri İncele",
+      "linkLabelEn": "Explore Projects"
+    },
+    {
+      "id": "news-2026-icens-varna",
+      "date": "2026-05-25",
+      "category": "etkinlik",
+      "pinned": false,
+      "titleTr": "Uluslararası Mühendislik Kongrelerinde İki Yeni Tam Metin Bildiri",
+      "titleEn": "Two New Full-Text Papers at International Engineering Congresses",
+      "summaryTr": "Ordu'da düzenlenen 20th ICENS'te “Şerit Döküm Cihazı Tasarımı ve Üretimi” (DOI: 10.5281/zenodo.20668955) ve Varna'da düzenlenen 1st International Varna Scientific Research Congress'te metal geri kazanım çalışması sunuldu.",
+      "summaryEn": "Presented full-text studies on tape-casting equipment design at 20th ICENS (Ordu) and metal particle recovery from electropolishing waste at the 1st International Varna Scientific Research Congress.",
+      "link": "#yayinlar",
+      "linkLabelTr": "Bildirilere Git",
+      "linkLabelEn": "Go to Publications"
+    },
+    {
+      "id": "news-2026-ideaton",
+      "date": "2026-04-18",
+      "category": "etkinlik",
+      "pinned": false,
+      "titleTr": "Samsun Üniversitesi IDEATON & Girişimcilik Zirvesi Jüri Üyeliği",
+      "titleEn": "Jury Member at Samsun University IDEATON & Entrepreneurship Summit",
+      "summaryTr": "Nisan 2026'da gerçekleştirilen Samsun Üniversitesi IDEATON & Girişimcilik Zirvesi'nde öğrenci ve girişimci ekiplerin yenilikçi teknoloji projeleri jüri üyesi olarak değerlendirildi.",
+      "summaryEn": "Served as an evaluation jury member reviewing innovative technology and entrepreneurship team pitches at the Samsun University IDEATON & Entrepreneurship Summit in April 2026.",
+      "link": "#dersler",
+      "linkLabelTr": "Faaliyetleri Gör",
+      "linkLabelEn": "View Activities"
+    },
+    {
+      "id": "news-2026-article",
+      "date": "2026-02-12",
+      "category": "basari",
+      "pinned": false,
+      "titleTr": "Yeni Makale Yayını: Biyomedikal Amaçlı Grafen Takviyeli Magnezyum Kompozitler",
+      "titleEn": "New Journal Article: Biomedical Graphene-Reinforced Magnesium Composites",
+      "summaryTr": "Niğde Ömer Halisdemir Üniversitesi Mühendislik Bilimleri Dergisi'nde (Sayı 15, TR Dizin) biyomedikal uygulamalar için grafen takviyeli magnezyum kompozitlerin üretim ve biyouyumluluk sonuçları yayımlandı.",
+      "summaryEn": "Published new TR Dizin research on production and biocompatibility of graphene-reinforced magnesium composites for biomedical applications in Niğde Ömer Halisdemir Univ. Journal of Engineering Sciences.",
+      "link": "https://doi.org/10.28948/ngumuh.1793201",
+      "linkLabelTr": "DOI ile Oku",
+      "linkLabelEn": "Read via DOI"
+    }
+  ]
+}
