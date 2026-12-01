@@ -13,6 +13,7 @@
 
   const state = {
     lang: localStorage.getItem("eod_lang") || "tr",
+     theme: localStorage.getItem("eod_theme") || "light",
     pubFilter: "all",
     pubSearch: "",
     projFilter: "all",
@@ -123,6 +124,15 @@
   /* ========================================================================
      Language Management
      ======================================================================== */
+ function applyTheme(theme) {
+    state.theme = theme;
+    document.documentElement.setAttribute("data-bs-theme", theme);
+    localStorage.setItem("eod_theme", theme);
+    const icon = document.getElementById("themeToggleIcon");
+    if (icon) {
+      icon.className = theme === "dark" ? "bi bi-sun-fill" : "bi bi-moon-stars-fill";
+    }
+  }
   function applyLanguage(lang) {
     state.lang = lang;
     document.documentElement.lang = lang;
@@ -799,6 +809,15 @@
      Event Listeners & Initialization
      ======================================================================== */
   function bindEvents() {
+
+    // Theme toggle
+    const themeBtn = document.getElementById("themeToggleBtn");
+    if (themeBtn) {
+      themeBtn.addEventListener("click", () => {
+        applyTheme(state.theme === "dark" ? "light" : "dark");
+      });
+    }
+
     // Language toggle
     const langBtn = document.getElementById("langToggleBtn");
     if (langBtn) {
@@ -1026,6 +1045,7 @@
     const yearEl = document.getElementById("currentYear");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+        applyTheme(state.theme);
     applyLanguage(state.lang);
     bindEvents();
     initCounters();

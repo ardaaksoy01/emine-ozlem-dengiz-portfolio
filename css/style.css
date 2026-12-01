@@ -1086,6 +1086,74 @@ h1, h2, h3, .font-serif {
   }
 }
 
+
+
+/* ==========================================================================
+   Koyu Tema (Bootstrap 5.3 data-bs-theme="dark")
+   ========================================================================== */
+[data-bs-theme="dark"] {
+  --samu-navy: #58a6e8;
+  --samu-navy-dark: #071b2e;
+  --samu-navy-soft: rgba(88, 166, 232, 0.14);
+  --samu-teal: #3fb5b5;
+  --samu-teal-soft: rgba(63, 181, 181, 0.15);
+  --samu-crimson: #ef4b5f;
+  --samu-crimson-soft: rgba(239, 75, 95, 0.16);
+
+  --surface-page: #0a121c;
+  --surface-card: #111d2b;
+  --surface-subtle: #162637;
+  --border-subtle: rgba(173, 206, 235, 0.13);
+  --text-primary: #edf3f8;
+  --text-secondary: #b6c6d6;
+  --text-muted: #8499ad;
+
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.36);
+  --shadow-lg: 0 22px 52px rgba(0, 0, 0, 0.48);
+
+  --bs-primary: #58a6e8;
+  --bs-primary-rgb: 88, 166, 232;
+  --bs-link-color: #6ab4f0;
+  --bs-link-hover-color: #3fb5b5;
+  --bs-body-bg: var(--surface-page);
+  --bs-body-color: var(--text-primary);
+}
+
+[data-bs-theme="dark"] .academic-navbar {
+  background-color: rgba(10, 18, 28, 0.92);
+}
+
+[data-bs-theme="dark"] .hero-section {
+  background-image:
+    radial-gradient(circle at 86% 18%, rgba(63, 181, 181, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 12% 88%, rgba(88, 166, 232, 0.11) 0%, transparent 45%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M48 0H0v48' fill='none' stroke='%2399C5EB' stroke-opacity='0.05' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+[data-bs-theme="dark"] .timeline-dot {
+  border-color: #58a6e8;
+}
+
+.btn-icon-control {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 0.45rem;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-icon-control:hover {
+  border-color: var(--samu-teal);
+  color: var(--samu-teal);
+}
+
 /* ==========================================================================
    Print / PDF CV Stylesheet
    ========================================================================== */
