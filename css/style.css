@@ -23,9 +23,9 @@
   --radius-md: 0.75rem;
   --radius-lg: 1.1rem;
 
-  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-serif: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Bootstrap 5 Theme Variable Integration */
   --bs-primary: #044074;
