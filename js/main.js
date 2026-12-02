@@ -18,6 +18,9 @@
     pubSearch: "",
     projFilter: "all",
     showAllProjects: false,
+        showAllEducation: false,
+    showAllExperience: false,
+    showAllPubs: false,
     newsCategory: "all",
     feedNews: [...DATA.defaultNews],
     customNews: loadCustomNews(),
@@ -376,32 +379,35 @@
       .join("");
   }
 
-  function renderEducation() {
+   function renderEducation() {
     const container = document.getElementById("educationTimeline");
+    const toggleBtn = document.getElementById("toggleAllEducationBtn");
     if (!container) return;
 
-    container.innerHTML = DATA.education
+    const visibleItems = state.showAllEducation ? DATA.education : DATA.education.slice(0, 2);
+
+    container.innerHTML = visibleItems
       .map((ed) => {
         const period = state.lang === "en" && ed.periodEn ? ed.periodEn : ed.period;
         const degree = state.lang === "en" ? ed.degreeEn : ed.degreeTr;
-        const faculty = state.lang === "en" ? ed.facultyEn : ed.facultyTr;
         const dept = state.lang === "en" ? ed.departmentEn : ed.departmentTr;
         const thesis = state.lang === "en" && ed.thesisTitleEn ? ed.thesisTitleEn : ed.thesisTitle;
 
         return `
-          <div class="timeline-item">
-            <span class="timeline-dot" aria-hidden="true"></span>
-            <div class="timeline-card">
-              <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
-                <span class="badge ${ed.highlight ? "badge-trdizin" : "badge-conf"} fw-semibold">${escapeHtml(degree)}</span>
-                <span class="font-mono small fw-semibold text-samu-teal">${escapeHtml(period)}</span>
+          <div class="col-md-6">
+            <div class="academic-card p-3 d-flex flex-column justify-content-between">
+              <div>
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                  <span class="badge ${ed.highlight ? "badge-trdizin" : "badge-conf"} fw-semibold">${escapeHtml(degree)}</span>
+                  <span class="font-mono small fw-semibold text-samu-teal">${escapeHtml(period)}</span>
+                </div>
+                <h3 class="h6 fw-bold mb-1">${escapeHtml(ed.institution)}</h3>
+                <div class="small text-secondary-custom">${escapeHtml(dept)}</div>
               </div>
-              <h3 class="h5 fw-bold mb-1">${escapeHtml(ed.institution)}</h3>
-              <div class="small text-secondary-custom">${escapeHtml(faculty)} · ${escapeHtml(dept)}</div>
               ${
                 thesis
-                  ? `<div class="thesis-box">
-                      <span class="fw-bold text-samu-navy small text-uppercase d-block mb-1">
+                  ? `<div class="thesis-box mt-2 py-2 px-3 small">
+                      <span class="fw-bold text-samu-navy d-block mb-1">
                         <i class="bi bi-journal-bookmark-fill me-1 text-samu-teal"></i>${escapeHtml(t("thesis_label"))}
                       </span>
                       <span>“${escapeHtml(thesis)}”</span>
@@ -413,11 +419,22 @@
         `;
       })
       .join("");
-  }
 
+    if (toggleBtn) {
+      if (DATA.education.length <= 2) {
+        toggleBtn.classList.add("d-none");
+      } else {
+        toggleBtn.classList.remove("d-none");
+        toggleBtn.innerHTML = state.showAllEducation
+          ? `<span>${escapeHtml(t("btn_show_less"))}</span> <i class="bi bi-chevron-up ms-1"></i>`
+          : `<span>${escapeHtml(t("btn_show_all_education"))} (${DATA.education.length})</span> <i class="bi bi-chevron-down ms-1"></i>`;
+      }
+    }
+  }
   function renderDuties() {
     const adminEl = document.getElementById("adminDutiesList");
     const expEl = document.getElementById("academicExperienceTimeline");
+    const toggleBtn = document.getElementById("toggleAllExperienceBtn");
 
     if (adminEl) {
       adminEl.innerHTML = DATA.administrativeDuties
@@ -444,15 +461,19 @@
     }
 
     if (expEl) {
-      expEl.innerHTML = DATA.academicExperience
+      const visibleExp = state.showAllExperience
+        ? DATA.academicExperience
+        : DATA.academicExperience.slice(0, 3);
+
+      expEl.innerHTML = visibleExp
         .map((exp) => {
           const period = state.lang === "en" ? exp.periodEn : exp.period;
           const role = state.lang === "en" ? exp.roleEn : exp.roleTr;
           const unit = state.lang === "en" ? exp.unitEn : exp.unitTr;
           return `
-            <div class="timeline-item">
+            <div class="timeline-item pb-3">
               <span class="timeline-dot" aria-hidden="true"></span>
-              <div class="timeline-card">
+              <div class="timeline-card p-3">
                 <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
                   <span class="font-mono small fw-semibold text-samu-teal">${escapeHtml(period)}</span>
                   ${
@@ -461,7 +482,7 @@
                       : ""
                   }
                 </div>
-                <div class="fw-bold mb-1">${escapeHtml(role)}</div>
+                <div class="fw-bold small mb-1">${escapeHtml(role)}</div>
                 <div class="small text-secondary-custom">${escapeHtml(unit)}</div>
               </div>
             </div>
@@ -469,8 +490,18 @@
         })
         .join("");
     }
-  }
 
+    if (toggleBtn) {
+      if (DATA.academicExperience.length <= 3) {
+        toggleBtn.classList.add("d-none");
+      } else {
+        toggleBtn.classList.remove("d-none");
+        toggleBtn.innerHTML = state.showAllExperience
+          ? `<span>${escapeHtml(t("btn_show_less"))}</span> <i class="bi bi-chevron-up ms-1"></i>`
+          : `<span>${escapeHtml(t("btn_show_all_experience"))} (${DATA.academicExperience.length})</span> <i class="bi bi-chevron-down ms-1"></i>`;
+      }
+    }
+  }
   /* ========================================================================
      Publications (Filter + Live Search + APA Copy)
      ======================================================================== */
@@ -480,9 +511,9 @@
       '<strong class="text-samu-navy">$1</strong>'
     );
   }
-
   function renderPublications() {
     const container = document.getElementById("publicationsList");
+    const toggleBtn = document.getElementById("toggleAllPubsBtn");
     if (!container) return;
 
     const query = state.pubSearch.trim().toLowerCase();
@@ -503,15 +534,22 @@
 
     if (filtered.length === 0) {
       container.innerHTML = `
-        <div class="academic-card text-center py-5 text-secondary-custom">
-          <i class="bi bi-search fs-2 d-block mb-2 opacity-50"></i>
-          ${escapeHtml(t("empty_pubs"))}
+        <div class="col-12">
+          <div class="academic-card text-center py-5 text-secondary-custom">
+            <i class="bi bi-search fs-2 d-block mb-2 opacity-50"></i>
+            ${escapeHtml(t("empty_pubs"))}
+          </div>
         </div>
       `;
+      if (toggleBtn) toggleBtn.classList.add("d-none");
       return;
     }
 
-    container.innerHTML = filtered
+    const isFiltered = state.pubFilter !== "all" || Boolean(query);
+    const limit = state.showAllPubs || isFiltered ? filtered.length : 4;
+    const visibleItems = filtered.slice(0, limit);
+
+    container.innerHTML = visibleItems
       .map((pub) => {
         const indexBadges = pub.indexes
           .map((idx) => {
@@ -523,39 +561,54 @@
           .join(" ");
 
         return `
-          <article class="pub-card ${pub.type === "article" ? "is-article" : ""}">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
-              <div class="d-flex flex-wrap gap-1">${indexBadges}</div>
-              <span class="font-mono small fw-bold text-samu-navy">${pub.year}</span>
-            </div>
-            <h3 class="h6 fw-bold mb-2 lh-base">${escapeHtml(pub.title)}</h3>
-            <div class="small text-secondary-custom mb-1">${highlightAuthor(pub.authors)}</div>
-            <div class="small text-muted fst-italic mb-3">${escapeHtml(pub.venue)}</div>
-            <div class="d-flex flex-wrap align-items-center gap-2 no-print">
-              <button
-                type="button"
-                class="btn btn-sm btn-outline-corporate py-1 px-2 copy-apa-btn"
-                data-apa="${escapeHtml(pub.apa)}"
-              >
-                <i class="bi bi-quote me-1"></i>${escapeHtml(t("btn_copy_apa"))}
-              </button>
-              ${
-                pub.doi
-                  ? `<a
-                      href="https://doi.org/${encodeURIComponent(pub.doi)}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="btn btn-sm btn-outline-corporate py-1 px-2 font-mono"
-                    >
-                      <i class="bi bi-link-45deg me-1"></i>DOI: ${escapeHtml(pub.doi)}
-                    </a>`
-                  : ""
-              }
-            </div>
-          </article>
+          <div class="col-lg-6">
+            <article class="pub-card h-100 d-flex flex-column justify-content-between p-3 ${pub.type === "article" ? "is-article" : ""}">
+              <div>
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+                  <div class="d-flex flex-wrap gap-1">${indexBadges}</div>
+                  <span class="font-mono small fw-bold text-samu-navy">${pub.year}</span>
+                </div>
+                <h3 class="h6 fw-bold mb-1 lh-base">${escapeHtml(pub.title)}</h3>
+                <div class="small text-secondary-custom mb-1">${highlightAuthor(pub.authors)}</div>
+                <div class="small text-muted fst-italic mb-3">${escapeHtml(pub.venue)}</div>
+              </div>
+              <div class="d-flex flex-wrap align-items-center gap-2 pt-2 border-top no-print">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-corporate py-1 px-2 copy-apa-btn"
+                  data-apa="${escapeHtml(pub.apa)}"
+                >
+                  <i class="bi bi-quote me-1"></i>${escapeHtml(t("btn_copy_apa"))}
+                </button>
+                ${
+                  pub.doi
+                    ? `<a
+                        href="https://doi.org/${encodeURIComponent(pub.doi)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-sm btn-outline-corporate py-1 px-2 font-mono"
+                      >
+                        <i class="bi bi-link-45deg me-1"></i>DOI
+                      </a>`
+                    : ""
+                }
+              </div>
+            </article>
+          </div>
         `;
       })
       .join("");
+
+    if (toggleBtn) {
+      if (isFiltered || filtered.length <= 4) {
+        toggleBtn.classList.add("d-none");
+      } else {
+        toggleBtn.classList.remove("d-none");
+        toggleBtn.innerHTML = state.showAllPubs
+          ? `<span>${escapeHtml(t("btn_show_less"))}</span> <i class="bi bi-chevron-up ms-1"></i>`
+          : `<span>${escapeHtml(t("btn_show_all_pubs"))} (${filtered.length})</span> <i class="bi bi-chevron-down ms-1"></i>`;
+      }
+    }
 
     container.querySelectorAll(".copy-apa-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -964,6 +1017,33 @@
         renderProjects();
       });
     }
+
+        // Toggle all education, experience & publications
+    const toggleEducationBtn = document.getElementById("toggleAllEducationBtn");
+    if (toggleEducationBtn) {
+      toggleEducationBtn.addEventListener("click", () => {
+        state.showAllEducation = !state.showAllEducation;
+        renderEducation();
+      });
+    }
+
+    const toggleExperienceBtn = document.getElementById("toggleAllExperienceBtn");
+    if (toggleExperienceBtn) {
+      toggleExperienceBtn.addEventListener("click", () => {
+        state.showAllExperience = !state.showAllExperience;
+        renderDuties();
+      });
+    }
+
+    const togglePubsBtn = document.getElementById("toggleAllPubsBtn");
+    if (togglePubsBtn) {
+      togglePubsBtn.addEventListener("click", () => {
+        state.showAllPubs = !state.showAllPubs;
+        renderPublications();
+      });
+    }
+
+
 
     // Contact form validation & mailto modal
     const contactForm = document.getElementById("contactForm");

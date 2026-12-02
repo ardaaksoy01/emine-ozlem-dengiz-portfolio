@@ -115,6 +115,11 @@ window.I18N = {
     btn_show_all_projects: "Tüm Projeleri Göster",
     btn_show_less_projects: "Daha Az Göster",
 
+        btn_show_all_education: "Tüm Eğitim Geçmişini Göster",
+    btn_show_all_experience: "Tüm Görevleri Göster",
+    btn_show_all_pubs: "Tüm Yayınları Göster",
+    btn_show_less: "Daha Az Göster",
+
     sec_courses_eyebrow: "EĞİTİM & BİLİMSEL FAALİYETLER",
     sec_courses_title: "Verilen Dersler ve Tanınırlık",
     courses_subtitle: "Yürütülen 24 ders mühendislik ve uygulama alanlarına göre gruplandırılmıştır.",
@@ -267,6 +272,11 @@ window.I18N = {
     proj_filter_other: "Other Agencies",
     btn_show_all_projects: "Show All Projects",
     btn_show_less_projects: "Show Less",
+
+        btn_show_all_education: "Show All Education",
+    btn_show_all_experience: "Show All Roles",
+    btn_show_all_pubs: "Show All Publications",
+    btn_show_less: "Show Less",
 
     sec_courses_eyebrow: "TEACHING & RECOGNITION",
     sec_courses_title: "Courses & Scientific Activities",

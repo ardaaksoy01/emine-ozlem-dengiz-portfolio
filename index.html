@@ -17,7 +17,7 @@
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
     rel="stylesheet"
   />
-  />
+  
 
   <!-- Bootstrap 5.3.3 CSS & Bootstrap Icons -->
   <link
@@ -547,7 +547,10 @@
 
         <div class="tab-content reveal" id="cvTabContent">
           <div class="tab-pane fade show active" id="education-pane" role="tabpanel" aria-labelledby="education-tab">
-            <div id="educationTimeline" class="timeline"></div>
+                        <div id="educationTimeline" class="row g-3"></div>
+            <div class="text-center mt-4 no-print">
+              <button id="toggleAllEducationBtn" type="button" class="btn btn-outline-corporate"></button>
+            </div>
           </div>
 
           <div class="tab-pane fade" id="duties-pane" role="tabpanel" aria-labelledby="duties-tab">
@@ -564,7 +567,10 @@
                   <i class="bi bi-building text-samu-navy"></i>
                   <span data-i18n="academic_heading">Akademik Görevler &amp; Teknoloji Transfer Deneyimi</span>
                 </h3>
-                <div id="academicExperienceTimeline" class="timeline"></div>
+                                <div id="academicExperienceTimeline" class="timeline"></div>
+                <div class="text-center mt-3 no-print">
+                  <button id="toggleAllExperienceBtn" type="button" class="btn btn-sm btn-outline-corporate"></button>
+                </div>
               </div>
             </div>
           </div>
@@ -617,7 +623,10 @@
           </div>
         </div>
 
-        <div id="publicationsList" class="d-flex flex-column gap-3 reveal"></div>
+                <div id="publicationsList" class="row g-3 reveal"></div>
+        <div class="text-center mt-4 no-print">
+          <button id="toggleAllPubsBtn" type="button" class="btn btn-outline-corporate"></button>
+        </div>
       </div>
     </section>
 
