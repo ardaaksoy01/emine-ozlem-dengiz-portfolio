@@ -81,14 +81,14 @@
         >
           EN
         </button>
-        <button
+               <button
           id="printCvBtn"
           type="button"
           class="btn btn-sm btn-outline-corporate d-none d-sm-inline-flex align-items-center gap-1 py-1 px-2"
-          title="Özgeçmişi Yazdır / PDF"
+          title="Akademik Özgeçmişi PDF Olarak İndir"
         >
-          <i class="bi bi-printer"></i>
-          <span class="d-none d-xxl-inline" data-i18n="nav_print_cv">CV Yazdır</span>
+          <i class="bi bi-file-earmark-pdf-fill text-samu-crimson"></i>
+          <span class="d-none d-xxl-inline" data-i18n="nav_print_cv">CV İndir (PDF)</span>
         </button>
         <button
           class="navbar-toggler border-0 shadow-none"
@@ -973,6 +973,8 @@
   ></script>
 
   <!-- Modular Application Scripts -->
+     <!-- html2pdf.js (Doğrudan A4 Akademik CV PDF Oluşturma) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <script src="js/data.js"></script>
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>

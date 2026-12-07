@@ -12,7 +12,7 @@ window.I18N = {
     nav_projects: "Projeler & Patent",
     nav_courses: "Dersler",
     nav_contact: "İletişim",
-    nav_print_cv: "CV Yazdır",
+    nav_print_cv: "CV İndir (PDF)",
 
     hero_badge: "Samsun Üniversitesi · Kurumsal Akademik Portfolyo",
     hero_role: "Makine Mühendisliği Bölümü · Konstrüksiyon ve İmalat ABD · Dekan Yardımcısı",
@@ -156,6 +156,7 @@ window.I18N = {
     toast_orcid_copied: "ORCID numarası panoya kopyalandı.",
     toast_news_refreshed: "Haberler ve duyurular akışı güncellendi.",
     toast_news_added: "Yeni haber/duyuru akışın en üstüne eklendi!",
+    toast_cv_ready: "Akademik özgeçmiş PDF olarak indirildi.",
 
     footer_source: "Akademik veriler Samsun Üniversitesi AVESİS profilinden derlenmiştir · Samsun Üniversitesi Kurumsal Renk Paleti (#044074 · #1C7373 · #BB001B).",
     footer_rights: "Tüm hakları saklıdır."
@@ -170,7 +171,7 @@ window.I18N = {
     nav_projects: "Projects & Patents",
     nav_courses: "Teaching",
     nav_contact: "Contact",
-    nav_print_cv: "Print CV",
+    nav_print_cv: "Download CV (PDF)",
 
     hero_badge: "Samsun University · Corporate Academic Portfolio",
     hero_role: "Dept. of Mechanical Engineering · Design & Manufacturing · Vice Dean",
@@ -314,6 +315,7 @@ window.I18N = {
     toast_orcid_copied: "ORCID ID copied to clipboard.",
     toast_news_refreshed: "News & announcements feed refreshed.",
     toast_news_added: "New update published to the top of the feed!",
+    toast_cv_ready: "Academic CV downloaded as PDF.",
 
     footer_source: "Academic data compiled from Samsun University AVESİS · Samsun University Corporate Palette (#044074 · #1C7373 · #BB001B).",
     footer_rights: "All rights reserved."

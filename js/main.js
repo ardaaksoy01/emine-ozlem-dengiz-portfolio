@@ -864,6 +864,243 @@
   function bindEvents() {
 
     // Theme toggle
+
+  /* ========================================================================
+     Formal A4 Academic CV PDF Generator (Site çıktısı yerine gerçek CV PDF)
+     ======================================================================== */
+  function buildAcademicCvHtml() {
+    const isEn = state.lang === "en";
+    const p = DATA.profile;
+    const titlePrefix = isEn ? p.titleEn : p.titleTr;
+    const institution = isEn ? p.institutionEn : p.institutionTr;
+    const faculty = isEn ? p.facultyEn : p.facultyTr;
+    const dept = isEn ? p.departmentEn : p.departmentTr;
+    const subdiv = isEn ? p.subdivisionEn : p.subdivisionTr;
+    const summaryText = t("hero_summary");
+    const allCourses = DATA.courseGroups.flatMap((g) => g.courses);
+
+    const eduRows = DATA.education
+      .map((ed) => {
+        const period = isEn && ed.periodEn ? ed.periodEn : ed.period;
+        const degree = isEn ? ed.degreeEn : ed.degreeTr;
+        const edDept = isEn ? ed.departmentEn : ed.departmentTr;
+        const thesis = isEn && ed.thesisTitleEn ? ed.thesisTitleEn : ed.thesisTitle;
+        return `
+          <div style="margin-bottom:7px; page-break-inside:avoid;">
+            <div style="display:flex; justify-content:space-between; gap:10px;">
+              <strong>${escapeHtml(degree)} — ${escapeHtml(ed.institution)}</strong>
+              <span style="color:#1C7373; font-weight:600; white-space:nowrap;">${escapeHtml(period)}</span>
+            </div>
+            <div style="color:#415466;">${escapeHtml(edDept)}</div>
+            ${
+              thesis
+                ? `<div style="margin-top:2px; padding-left:8px; border-left:2px solid #1C7373; color:#334155; font-size:10.5px;">
+                    <strong>${escapeHtml(t("thesis_label"))}:</strong> “${escapeHtml(thesis)}”
+                  </div>`
+                : ""
+            }
+          </div>`;
+      })
+      .join("");
+
+    const dutiesRows = [...DATA.administrativeDuties, ...DATA.academicExperience]
+      .map((item) => {
+        const period = isEn ? item.periodEn : item.period;
+        const role = isEn ? item.roleEn : item.roleTr;
+        const unit = isEn ? item.unitEn : item.unitTr;
+        return `
+          <div style="margin-bottom:6px; page-break-inside:avoid;">
+            <div style="display:flex; justify-content:space-between; gap:10px;">
+              <strong>${escapeHtml(role)}</strong>
+              <span style="color:#1C7373; font-weight:600; white-space:nowrap;">${escapeHtml(period)}</span>
+            </div>
+            <div style="color:#415466;">${escapeHtml(unit)}</div>
+          </div>`;
+      })
+      .join("");
+
+    const patentRows = DATA.patents
+      .map((pat) => {
+        const title = isEn ? pat.titleEn : pat.title;
+        const status = isEn ? pat.statusEn : pat.statusTr;
+        const typeText = isEn ? pat.typeEn : pat.typeTr;
+        return `
+          <div style="margin-bottom:6px; page-break-inside:avoid;">
+            <div style="display:flex; justify-content:space-between; gap:10px;">
+              <strong>${escapeHtml(title)}</strong>
+              <span style="color:#BB001B; font-weight:700; white-space:nowrap;">${escapeHtml(pat.year)} · ${escapeHtml(status)}</span>
+            </div>
+            <div style="color:#415466; font-size:10.5px;">${escapeHtml(typeText)} (${escapeHtml(pat.number)})</div>
+          </div>`;
+      })
+      .join("");
+
+    const pubRows = DATA.publications
+      .map((pub, i) => {
+        return `
+          <div style="margin-bottom:6px; page-break-inside:avoid;">
+            <span style="color:#044074; font-weight:700;">[${i + 1}]</span>
+            <strong>${escapeHtml(pub.title)}</strong> —
+            <span>${escapeHtml(pub.authors)}</span>
+            <span style="color:#415466; font-style:italic;"> (${pub.year}). ${escapeHtml(pub.venue)}.</span>
+            <span style="color:#1C7373; font-weight:600;"> [${escapeHtml(pub.indexes.join(", "))}]</span>
+            ${pub.doi ? `<span style="color:#415466;"> DOI: ${escapeHtml(pub.doi)}</span>` : ""}
+          </div>`;
+      })
+      .join("");
+
+    const projectRows = DATA.projects
+      .map((proj) => {
+        const role = isEn ? proj.roleEn : proj.roleTr;
+        return `
+          <tr style="page-break-inside:avoid;">
+            <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; white-space:nowrap; color:#1C7373; font-weight:600;">${escapeHtml(proj.period)}</td>
+            <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; white-space:nowrap; font-weight:600;">${escapeHtml(proj.fund)}</td>
+            <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0;">${escapeHtml(proj.title)}</td>
+            <td style="padding:4px 6px; border-bottom:1px solid #e2e8f0; white-space:nowrap; ${proj.isLead ? "color:#BB001B; font-weight:700;" : "color:#415466;"}">${escapeHtml(role)}</td>
+          </tr>`;
+      })
+      .join("");
+
+    const recRows = DATA.recognition
+      .map((rec) => {
+        const period = isEn ? rec.periodEn : rec.period;
+        const sub = isEn ? rec.subtitleEn : rec.subtitleTr;
+        return `
+          <div style="margin-bottom:5px; page-break-inside:avoid;">
+            <strong>${escapeHtml(rec.title)}</strong> (${escapeHtml(period)}) — <span style="color:#415466;">${escapeHtml(sub)}</span>
+          </div>`;
+      })
+      .join("");
+
+    const sectionTitle = (label) =>
+      `<h2 style="font-size:12.5px; font-weight:700; color:#044074; text-transform:uppercase; letter-spacing:0.06em; border-bottom:1.5px solid #044074; padding-bottom:3px; margin:14px 0 8px 0; page-break-after:avoid;">${label}</h2>`;
+
+    return `
+      <div style="font-family:'Plus Jakarta Sans','Segoe UI',Arial,sans-serif; color:#0e1e2e; background:#ffffff; font-size:11px; line-height:1.48; padding:4px 6px;">
+        <div style="border-top:5px solid #044074; border-bottom:2px solid #BB001B; padding:12px 0 10px 0; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:14px;">
+            <div>
+              <div style="font-size:10px; font-weight:700; letter-spacing:0.09em; color:#1C7373; text-transform:uppercase;">
+                ${escapeHtml(institution)} · ${escapeHtml(isEn ? "CURRICULUM VITAE" : "AKADEMİK ÖZGEÇMİŞ")}
+              </div>
+              <h1 style="font-size:21px; font-weight:800; color:#044074; margin:3px 0 4px 0;">
+                ${escapeHtml(titlePrefix)} ${escapeHtml(p.fullName)}
+              </h1>
+              <div style="font-size:11.5px; font-weight:600; color:#334155;">
+                ${escapeHtml(faculty)} · ${escapeHtml(dept)} (${escapeHtml(subdiv)})
+              </div>
+              <div style="font-size:10.5px; color:#415466; margin-top:6px;">
+                <strong>E-posta:</strong> ${escapeHtml(p.email)} &nbsp;|&nbsp;
+                <strong>ORCID:</strong> ${escapeHtml(p.orcidId)} &nbsp;|&nbsp;
+                <strong>WoS:</strong> ${escapeHtml(p.wosId)}<br/>
+                <strong>AVESİS:</strong> ${escapeHtml(p.avesisUrl)}
+              </div>
+            </div>
+            <div style="width:46px; height:46px; border-radius:8px; background:#044074; color:#ffffff; font-weight:800; font-size:15px; display:flex; align-items:center; justify-content:center; border-bottom:3px solid #BB001B; flex-shrink:0;">
+              EÖD
+            </div>
+          </div>
+        </div>
+
+        ${sectionTitle(isEn ? "Profile & Research Areas" : "Akademik Profil ve Araştırma Alanları")}
+        <p style="margin:0 0 6px 0; color:#334155;">${escapeHtml(summaryText)}</p>
+        <div style="color:#415466; font-size:10.5px;">
+          <strong>${isEn ? "Keywords:" : "Uzmanlık Alanları:"}</strong>
+          ${DATA.researchGroups.flatMap((g) => g.tags).map(escapeHtml).join(" · ")}
+        </div>
+
+        ${sectionTitle(isEn ? "Education & Theses" : "Öğrenim Bilgileri ve Tezler")}
+        ${eduRows}
+
+        ${sectionTitle(isEn ? "Academic, Administrative & Industry Experience" : "İdari, Akademik ve Sektör Görevleri")}
+        ${dutiesRows}
+
+        ${sectionTitle(isEn ? "Patents & Intellectual Property" : "Fikri Mülkiyet ve Patentler")}
+        ${patentRows}
+
+        ${sectionTitle(isEn ? "Selected Publications & Conference Papers" : "Yayınlar ve Bildiriler")}
+        ${pubRows}
+
+        ${sectionTitle(isEn ? "Funded Research & Educational Projects (20)" : "Desteklenen Projeler (20)")}
+        <table style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:6px;">
+          <thead>
+            <tr style="background:#eaf0f6; color:#044074; text-align:left;">
+              <th style="padding:5px 6px;">${isEn ? "Period" : "Dönem"}</th>
+              <th style="padding:5px 6px;">${isEn ? "Program" : "Destek"}</th>
+              <th style="padding:5px 6px;">${isEn ? "Project Title" : "Proje Adı"}</th>
+              <th style="padding:5px 6px;">${isEn ? "Role" : "Görev"}</th>
+            </tr>
+          </thead>
+          <tbody>${projectRows}</tbody>
+        </table>
+
+        ${sectionTitle(isEn ? "Courses Taught (24)" : "Verilen Dersler (24)")}
+        <div style="color:#334155; font-size:10.5px; page-break-inside:avoid;">
+          ${allCourses.map(escapeHtml).join(" · ")}
+        </div>
+
+        ${sectionTitle(isEn ? "Fellowships, Memberships & Scientific Activities" : "Burslar, Üyelikler ve Bilimsel Faaliyetler")}
+        ${recRows}
+
+        <div style="margin-top:14px; padding-top:6px; border-top:1px solid #cbd5e1; font-size:9.5px; color:#64748b; display:flex; justify-content:space-between;">
+          <span>${isEn ? "Source: Samsun University AVESİS" : "Kaynak: Samsun Üniversitesi AVESİS"} (${escapeHtml(p.avesisUrl)})</span>
+          <span>${new Date().toLocaleDateString(isEn ? "en-US" : "tr-TR")}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  async function downloadAcademicCvPdf() {
+    const printBtn = document.getElementById("printCvBtn");
+    const cvHtml = buildAcademicCvHtml();
+
+    if (typeof window.html2pdf === "function") {
+      const originalHtml = printBtn ? printBtn.innerHTML : "";
+      if (printBtn) {
+        printBtn.disabled = true;
+        printBtn.innerHTML = `<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>`;
+      }
+
+      try {
+        await window
+          .html2pdf()
+          .set({
+            margin: [10, 10, 12, 10],
+            filename: "Dr_Emine_Ozlem_Dengiz_CV.pdf",
+            image: { type: "jpeg", quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: "#ffffff" },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" },
+            pagebreak: { mode: ["avoid-all", "css", "legacy"] }
+          })
+          .from(cvHtml)
+          .save();
+        showToast(t("toast_cv_ready"));
+      } catch {
+        openCvPrintFallback(cvHtml);
+      } finally {
+        if (printBtn) {
+          printBtn.disabled = false;
+          printBtn.innerHTML = originalHtml;
+        }
+      }
+    } else {
+      openCvPrintFallback(cvHtml);
+    }
+  }
+
+  function openCvPrintFallback(cvHtml) {
+    const win = window.open("", "_blank", "width=900,height=1000");
+    if (!win) {
+      window.print();
+      return;
+    }
+    win.document.write(`<!DOCTYPE html><html lang="${state.lang}"><head><meta charset="UTF-8"><title>Dr. Emine Özlem Dengiz — CV</title><style>@page{size:A4;margin:12mm;}body{margin:0;background:#fff;}</style></head><body>${cvHtml}</body></html>`);
+    win.document.close();
+    win.focus();
+    setTimeout(() => win.print(), 300);
+  }
+
     const themeBtn = document.getElementById("themeToggleBtn");
     if (themeBtn) {
       themeBtn.addEventListener("click", () => {
